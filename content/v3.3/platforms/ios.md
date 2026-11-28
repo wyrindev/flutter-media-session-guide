@@ -1,8 +1,8 @@
 ### iOS Setup
 
-#### Background Audio Mode
+#### iOS background audio
 
-Add the `audio` background mode to your iOS project's `ios/Runner/Info.plist`:
+To continue playback or receive remote commands in the background, add the `audio` background mode to your iOS project's `ios/Runner/Info.plist`:
 
 ```xml
 <key>UIBackgroundModes</key>
@@ -10,7 +10,3 @@ Add the `audio` background mode to your iOS project's `ios/Runner/Info.plist`:
     <string>audio</string>
 </array>
 ```
-
-#### Audio Session
-
-`AVAudioSession` category and configuration are handled automatically by the plugin during playback. Custom audio categories are only needed if your app has specialized capture or ducking requirements.

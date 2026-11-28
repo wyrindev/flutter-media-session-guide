@@ -35,8 +35,9 @@ renderer.code = function ({ text, lang }) {
 };
 
 // Render inline code backticks with semantic styling
-renderer.codespan = function ({ text }) {
-  return `<code class="inline-code">${text}</code>`;
+renderer.codespan = function (token) {
+  return marked.Renderer.prototype.codespan(token)
+    .replace('<code>', '<code class="inline-code">');
 };
 
 // Render blockquotes and parse GitHub-style alerts like > [!NOTE], > [!TIP], > [!WARNING], > [!IMPORTANT]
@@ -104,6 +105,8 @@ const contentMapping = {
 
   // Step 4: Features
   '{{CONTENT_FEATURE_ACTION_SLOT}}': 'features/action_slot.md',
+  '{{CONTENT_FEATURE_ANDROID_AUTO}}': 'features/android_auto.md',
+  '{{CONTENT_FEATURE_ANDROID_PERMISSIONS}}': 'features/android_permissions.md',
   '{{CONTENT_FEATURE_KEEP_ALIVE}}': 'features/keep_alive.md',
   '{{CONTENT_FEATURE_SKIP_INTERVALS}}': 'features/skip_intervals.md',
   '{{CONTENT_FEATURE_INTERRUPTIONS}}': 'features/interruptions.md',
@@ -115,13 +118,13 @@ const contentMapping = {
 
 // Versions from 3.1 onwards (Major.Minor tracking, ignoring patch differences)
 const SUPPORTED_VERSIONS = [
-  { slug: 'v3.3', label: 'v3.3 preview', spec: '^3.3.0-pre.1' },
+  { slug: 'v3.3', label: 'v3.3.0', spec: '^3.3.0' },
   { slug: 'v3.2', label: 'v3.2', spec: '^3.2.0' },
   { slug: 'v3.1', label: 'v3.1', spec: '^3.1.0' }
 ];
 const LATEST_SLUG = 'v3.3';
-const LATEST_LABEL = 'v3.3 preview';
-const LATEST_SPEC = '^3.3.0-pre.1';
+const LATEST_LABEL = 'v3.3.0';
+const LATEST_SPEC = '^3.3.0';
 
 function generateVersionOptions(currentVersionSlug, isLatestRoot = false) {
   let options = [];
@@ -139,7 +142,10 @@ function generateVersionOptions(currentVersionSlug, isLatestRoot = false) {
 }
 
 function renderHtml(templateHtml, versionSlug, isLatestRoot = false) {
-  let html = templateHtml;
+  let html = templateHtml.replace(
+    /<!-- V3_3_FEATURES_START -->([\s\S]*?)<!-- V3_3_FEATURES_END -->/g,
+    (_, features) => versionSlug === 'v3.3' ? features : ''
+  );
 
   // Canonical URL for SEO
   const canonicalUrl = isLatestRoot

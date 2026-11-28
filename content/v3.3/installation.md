@@ -1,7 +1,7 @@
 {{OLD_VERSION_ALERT}}
 ### Add Dependency
 
-Install the v3.3 preview by specifying its version:
+Install v3.3.0 by specifying its version:
 
 ```bash
 flutter pub add "flutter_media_session:{{PACKAGE_VERSION_SPEC}}"

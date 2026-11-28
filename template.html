@@ -161,6 +161,11 @@
       line-height: 1.5;
     }
 
+    a:any-link {
+      color: var(--md-sys-color-primary);
+      text-underline-offset: 0.15em;
+    }
+
     /* Top App Bar */
     .top-app-bar {
       height: 64px;
@@ -1505,7 +1510,7 @@
                 <svg class="icon" style="fill: var(--md-sys-color-primary);"><use href="#icon-devices"></use></svg>
                 2. Select Target Platforms
               </h2>
-              <p>Choose all platforms your app supports. Configure each selected platform and mark it complete when ready.</p>
+              <p>Choose the platforms your app supports. Review the required setup and mark each platform complete.</p>
             </div>
             <button class="prompt-wand-btn" onclick="toggleStepPrompt(2)" aria-expanded="false" id="wand-btn-2" title="Copy AI Prompt">
               <svg class="icon" style="width:16px;height:16px;fill:currentColor;"><use href="#icon-auto_fix_high"></use></svg>
@@ -1718,6 +1723,32 @@
               </div>
             </button>
 
+<!-- V3_3_FEATURES_START -->
+            <button class="feature-nav-btn" data-feature-id="android_auto" data-platforms="android"
+              onclick="selectFeature('android_auto')">
+              <span class="nav-title">
+                <svg class="icon"
+                  style="width:20px; height:20px; fill: var(--md-sys-color-primary);"><use href="#icon-android"></use></svg>
+                Android Auto
+              </span>
+              <div class="platform-tags">
+                <span class="platform-tag"><svg class="icon tag-icon"><use href="#icon-android"></use></svg>Android</span>
+              </div>
+            </button>
+
+            <button class="feature-nav-btn" data-feature-id="android_permissions" data-platforms="android"
+              onclick="selectFeature('android_permissions')">
+              <span class="nav-title">
+                <svg class="icon"
+                  style="width:20px; height:20px; fill: var(--md-sys-color-primary);"><use href="#icon-devices"></use></svg>
+                Android Permission Minimization
+              </span>
+              <div class="platform-tags">
+                <span class="platform-tag"><svg class="icon tag-icon"><use href="#icon-android"></use></svg>Android</span>
+              </div>
+            </button>
+<!-- V3_3_FEATURES_END -->
+
             <!-- Background Keep-Alive -->
             <button class="feature-nav-btn" data-feature-id="keep_alive" data-platforms="android,web"
               onclick="selectFeature('keep_alive')">
@@ -1832,6 +1863,61 @@
               </div>
               <div class="prose">{{CONTENT_FEATURE_ACTION_SLOT}}</div>
             </div>
+
+<!-- V3_3_FEATURES_START -->
+            <div class="feature-detail-panel" id="feature-panel-android_auto">
+              <div class="feature-panel-header">
+                <div class="feature-panel-title">
+                  <span>Android Auto</span>
+                </div>
+                <button class="prompt-wand-btn" onclick="toggleFeaturePrompt('android_auto')" aria-expanded="false" id="wand-btn-feat-android_auto" title="Copy AI Prompt">
+                  <svg class="icon" style="width:16px;height:16px;fill:currentColor;"><use href="#icon-auto_fix_high"></use></svg>
+                  <span>Agent Prompt</span>
+                </button>
+              </div>
+              <!-- Feature Prompt Drawer -->
+              <div class="prompt-drawer" id="prompt-drawer-feat-android_auto">
+                <div class="prompt-drawer-header">
+                  <span class="prompt-drawer-title">
+                    <svg class="icon" style="width:16px;height:16px;fill:var(--md-sys-color-primary);"><use href="#icon-auto_fix_high"></use></svg>
+                    AI Agent Prompt: Android Auto
+                  </span>
+                </div>
+                <textarea class="prompt-textarea" id="prompt-text-feat-android_auto" readonly></textarea>
+                <button class="prompt-copy-btn" onclick="copyPrompt('prompt-text-feat-android_auto', this)">
+                  <svg class="icon" style="width:14px;height:14px;"><use href="#icon-content_copy"></use></svg>
+                  <span>Copy Prompt</span>
+                </button>
+              </div>
+              <div class="prose">{{CONTENT_FEATURE_ANDROID_AUTO}}</div>
+            </div>
+            <div class="feature-detail-panel" id="feature-panel-android_permissions">
+              <div class="feature-panel-header">
+                <div class="feature-panel-title">
+                  <span>Android Permission Minimization</span>
+                </div>
+                <button class="prompt-wand-btn" onclick="toggleFeaturePrompt('android_permissions')" aria-expanded="false" id="wand-btn-feat-android_permissions" title="Copy AI Prompt">
+                  <svg class="icon" style="width:16px;height:16px;fill:currentColor;"><use href="#icon-auto_fix_high"></use></svg>
+                  <span>Agent Prompt</span>
+                </button>
+              </div>
+              <!-- Feature Prompt Drawer -->
+              <div class="prompt-drawer" id="prompt-drawer-feat-android_permissions">
+                <div class="prompt-drawer-header">
+                  <span class="prompt-drawer-title">
+                    <svg class="icon" style="width:16px;height:16px;fill:var(--md-sys-color-primary);"><use href="#icon-auto_fix_high"></use></svg>
+                    AI Agent Prompt: Android Permission Minimization
+                  </span>
+                </div>
+                <textarea class="prompt-textarea" id="prompt-text-feat-android_permissions" readonly></textarea>
+                <button class="prompt-copy-btn" onclick="copyPrompt('prompt-text-feat-android_permissions', this)">
+                  <svg class="icon" style="width:14px;height:14px;"><use href="#icon-content_copy"></use></svg>
+                  <span>Copy Prompt</span>
+                </button>
+              </div>
+              <div class="prose">{{CONTENT_FEATURE_ANDROID_PERMISSIONS}}</div>
+            </div>
+<!-- V3_3_FEATURES_END -->
             <div class="feature-detail-panel" id="feature-panel-keep_alive">
               <div class="feature-panel-header">
                 <div class="feature-panel-title">
@@ -2429,6 +2515,8 @@ ${details ? details : '_No additional details provided._'}
 
     const FEATURE_TITLES_MAP = {
       action_slot: 'Action Slot Layout',
+      android_auto: 'Android Auto',
+      android_permissions: 'Android Permission Minimization',
       keep_alive: 'Background Keep-Alive',
       skip_intervals: 'Skip Intervals',
       interruptions: 'Audio Interruptions',
@@ -2439,6 +2527,8 @@ ${details ? details : '_No additional details provided._'}
 
     const FEATURE_SUPPORT_MAP = {
       action_slot: ['android'],
+      android_auto: ['android'],
+      android_permissions: ['android'],
       keep_alive: ['android', 'web'],
       skip_intervals: ['ios', 'macos', 'web'],
       interruptions: ['android'],
