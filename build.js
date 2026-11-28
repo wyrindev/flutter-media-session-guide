@@ -115,12 +115,13 @@ const contentMapping = {
 
 // Versions from 3.1 onwards (Major.Minor tracking, ignoring patch differences)
 const SUPPORTED_VERSIONS = [
+  { slug: 'v3.3', label: 'v3.3 preview', spec: '^3.3.0-pre.1' },
   { slug: 'v3.2', label: 'v3.2', spec: '^3.2.0' },
   { slug: 'v3.1', label: 'v3.1', spec: '^3.1.0' }
 ];
-const LATEST_SLUG = 'v3.2';
-const LATEST_LABEL = 'v3.2';
-const LATEST_SPEC = '^3.2.0';
+const LATEST_SLUG = 'v3.3';
+const LATEST_LABEL = 'v3.3 preview';
+const LATEST_SPEC = '^3.3.0-pre.1';
 
 function generateVersionOptions(currentVersionSlug, isLatestRoot = false) {
   let options = [];
@@ -149,7 +150,7 @@ function renderHtml(templateHtml, versionSlug, isLatestRoot = false) {
 
   // Determine if this is an older/outdated version than latest
   // Only display the warning banner if it's explicitly not the latest version series!
-  const isOutdatedVersion = !isLatestRoot && (versionSlug !== LATEST_SLUG);
+  const isOutdatedVersion = !isLatestRoot && versionSlug !== LATEST_SLUG;
 
   let alertBanner = '';
   if (isOutdatedVersion) {
@@ -304,6 +305,7 @@ async function build() {
   const redirects = [
     '/ /flutter-media-session/ 302',
     '/flutter-media-session /flutter-media-session/ 301',
+    '/flutter-media-session/v3.3.* /flutter-media-session/v3.3/ 301',
     '/flutter-media-session/v3.2.* /flutter-media-session/v3.2/ 301',
     '/flutter-media-session/v3.1.* /flutter-media-session/v3.1/ 301'
   ];
