@@ -118,12 +118,12 @@ const contentMapping = {
 
 // Versions from 3.1 onwards (Major.Minor tracking, ignoring patch differences)
 const SUPPORTED_VERSIONS = [
-  { slug: 'v3.3', label: 'v3.3.0', spec: '^3.3.0' },
+  { slug: 'v3.3', label: 'v3.3', spec: '^3.3.0' },
   { slug: 'v3.2', label: 'v3.2', spec: '^3.2.0' },
   { slug: 'v3.1', label: 'v3.1', spec: '^3.1.0' }
 ];
 const LATEST_SLUG = 'v3.3';
-const LATEST_LABEL = 'v3.3.0';
+const LATEST_LABEL = 'v3.3';
 const LATEST_SPEC = '^3.3.0';
 
 function generateVersionOptions(currentVersionSlug, isLatestRoot = false) {
