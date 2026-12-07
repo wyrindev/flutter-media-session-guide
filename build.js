@@ -124,15 +124,15 @@ const SUPPORTED_VERSIONS = [
 ];
 const LATEST_SLUG = 'v3.3';
 const LATEST_LABEL = 'v3.3';
-const LATEST_SPEC = '^3.3.0';
+const LATEST_SPEC = '^3.3.1';
 
 function generateVersionOptions(currentVersionSlug, isLatestRoot = false) {
   let options = [];
-  
+
   // Latest entry
   const latestSelected = isLatestRoot ? ' selected' : '';
   options.push(`<option value="latest"${latestSelected}>Latest (${LATEST_LABEL})</option>`);
-  
+
   for (const ver of SUPPORTED_VERSIONS) {
     if (ver.slug === LATEST_SLUG) continue; // Avoid redundant entry for the latest release series
     const isSelected = (!isLatestRoot && ver.slug === currentVersionSlug) ? ' selected' : '';
@@ -321,7 +321,7 @@ async function build() {
   const latestDir = path.join(distDir, 'flutter-media-session');
   fs.mkdirSync(latestDir, { recursive: true });
   copyScreenshots(path.join(latestDir, 'img/screenshot'));
-  
+
   const latestHtml = renderHtml(templateHtml, LATEST_SLUG, true);
   fs.writeFileSync(path.join(latestDir, 'index.html'), latestHtml, 'utf8');
   console.log(`Generated latest guide at: ${path.relative(__dirname, path.join(latestDir, 'index.html'))}`);

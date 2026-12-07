@@ -17,7 +17,7 @@ Call `setAppId` before `session.activate()`.
 <div class="screenshot-grid">
   <div class="screenshot-card">
     <img src="img/screenshot/windows_unknown_app.webp" alt="Unknown Application without AUMID" />
-    <div class="screenshot-caption">Default SMTC without AUMID (Unknown app)</div>
+    <div class="screenshot-caption">Default SMTC without AUMID (Unknown Application)</div>
   </div>
   <div class="screenshot-card">
     <img src="img/screenshot/windows_known_app.webp" alt="Registered Application with AUMID" />
