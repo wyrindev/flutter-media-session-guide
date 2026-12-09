@@ -10,11 +10,14 @@ Site: https://docs.wyrin.dev/flutter-media-session/
 .
 ├── build.js              # Site builder
 ├── template.html         # HTML template
-├── content/              # Documentation source
-│   ├── installation.md
-│   ├── platforms/
-│   ├── adapters/
-│   └── features/
+├── content/              # Documentation source, one directory per release series
+│   ├── v3.3/
+│   │   ├── installation.md
+│   │   ├── platforms/
+│   │   ├── adapters/
+│   │   └── features/
+│   ├── v3.2/
+│   └── v3.1/
 └── doc/img/screenshot/   # Screenshots
 ```
 

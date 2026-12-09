@@ -17,7 +17,7 @@ Places previous/play/next in the center with optional custom buttons on the oute
 | `playPause` | `MediaAction` | No | `MediaAction.play` | Center toggle button. |
 | `skipNext` | `MediaAction` | No | `MediaAction.skipToNext` | Next track button. |
 | `right` | `MediaAction?` | No | `null` | Custom action or feature placed on far right (slot 4). |
-| `compactActionIndices` | `List<int>?` | No | `[1, 2, 3]` | Up to 3 slot indices shown in collapsed notification. |
+| `compactActionIndices` | `List<int>?` | No | `[1, 2, 3]` (or `[0, 1, 2]` without `left`) | Up to 3 slot indices shown in collapsed notification. |
 
 ```dart
 await FlutterMediaSessionPlatform.instance.setActionLayout(
@@ -74,7 +74,7 @@ Explicitly configure an exact list of up to 5 actions.
 ```dart
 await FlutterMediaSessionPlatform.instance.setActionLayout(
   ActionSlotLayout(
-    slots: [
+    [
       MediaAction.skipToPrevious,
       MediaAction.play,
       MediaAction.skipToNext,

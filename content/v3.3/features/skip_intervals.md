@@ -1,6 +1,6 @@
 ### Skip Intervals
 
-Customizes the skip backward and skip forward step durations on lock screen remote command centers (supported on iOS, macOS, and Web).
+Customizes the skip backward and skip forward step durations on lock screen remote command centers (supported on iOS and macOS).
 
 `FlutterMediaSessionPlatform.instance.setSkipIntervals({int forwardSeconds = 10, int backwardSeconds = 10})`
 
