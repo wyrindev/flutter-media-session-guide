@@ -16,7 +16,7 @@ Windows SMTC identifies applications using an **Application User Model ID (AUMID
 
 #### 1. Unpackaged / Portable Distribution (`.zip` / Portable EXE)
 
-For portable distributions or development builds without an installer, call `setWindowsAppUserModelId` before activating:
+For portable distributions or development builds without an installer, call `setAppId` (the replacement for the deprecated `setWindowsAppUserModelId`) before activating:
 
 ```dart
 import 'dart:io';
@@ -29,7 +29,7 @@ Future<void> main() async {
 
   if (!kIsWeb && Platform.isWindows) {
     // Must be called before session.activate()
-    await FlutterMediaSession().setWindowsAppUserModelId(
+    await FlutterMediaSession().setAppId(
       'com.company.myapp',
       displayName: 'My Media Player', // Creates Start Menu shortcut required by SMTC
       iconPath: r'C:\path\to\icon.ico', // Optional
