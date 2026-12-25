@@ -124,7 +124,7 @@ const SUPPORTED_VERSIONS = [
 ];
 const LATEST_SLUG = 'v3.3';
 const LATEST_LABEL = 'v3.3';
-const LATEST_SPEC = '^3.3.1';
+const LATEST_SPEC = '^3.3.2';
 
 function generateVersionOptions(currentVersionSlug, isLatestRoot = false) {
   let options = [];
